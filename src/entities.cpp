@@ -48,7 +48,7 @@ void Competitors::set_health_potion(int n) {
 	health_potion = n;
 }
 
-void Competitors::move(Competitors&, int*, int, vector<Werewolf>&, vector<Vampire>&) {
+void Competitors::move(Competitors&, std::vector<int>&, int, vector<Werewolf>&, vector<Vampire>&) {
 }
 
 void Competitors::heal(Competitors& c1, Competitors& c2) {
@@ -114,88 +114,88 @@ Werewolf::Werewolf() {
 	Competitors::set_health_potion(rand() % 3);
 }
 
-void Werewolf::move(Competitors& c, int* board, int diameter, vector<Werewolf>& w, vector<Vampire>& /*v*/) {
+void Werewolf::move(Competitors& c, std::vector<int>& board, int diameter, vector<Werewolf>& w, vector<Vampire>& /*v*/) {
 	int x, y;
 	x = c.get_x();
 	y = c.get_y();;
 	int rn = rand() % 5;
 
-	if (*(board + (x + 1) * diameter + y) == 6) {  //If friend is below ...
+	if (board[(x + 1) * diameter + y] == 6) {  //If friend is below ...
 		Competitors* tempw = locate_w(x + 1, y, w);
 		c.heal(c, *tempw);
 	}
-	if (*(board + x * diameter + y + 1) == 6) {   //If friend is right ...
+	if (board[x * diameter + y + 1] == 6) {   //If friend is right ...
 		Competitors* tempw = locate_w(x, y + 1, w);
 		c.heal(c, *tempw);
 	}
-	if (*(board + x * diameter + y - 1) == 6) {  //If friend is left ...
+	if (board[x * diameter + y - 1] == 6) {  //If friend is left ...
 		Competitors* tempw = locate_w(x, y - 1, w);
 		c.heal(c, *tempw);
 	}
-	if (*(board + (x - 1) * diameter + y) == 6) {   //If friend is above ...
+	if (board[(x - 1) * diameter + y] == 6) {   //If friend is above ...
 		Competitors* tempw = locate_w(x - 1, y, w);
 		c.heal(c, *tempw);
 	}
 	switch (rn) {
 	case 0:   //move down
-		if (*(board + (x + 1) * diameter + y) == 3 || *(board + (x + 1) * diameter + y) == 4 || *(board + (x + 1) * diameter + y) == -3 || *(board + (x + 1) * diameter + y) == -2 || *(board + (x + 1) * diameter + y) == 1 || *(board + (x + 1) * diameter + y) == 2) {
+		if (board[(x + 1) * diameter + y] == 3 || board[(x + 1) * diameter + y] == 4 || board[(x + 1) * diameter + y] == -3 || board[(x + 1) * diameter + y] == -2 || board[(x + 1) * diameter + y] == 1 || board[(x + 1) * diameter + y] == 2) {
 			return;
 		}
-		if (*(board + (x + 1) * diameter + y) == 5) {
+		if (board[(x + 1) * diameter + y] == 5) {
 			return;
 		}
-		if (*(board + (x + 1) * diameter + y) == 6) {
+		if (board[(x + 1) * diameter + y] == 6) {
 			return;
 		}
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		x += 1;
 		c.set_x(x);
-		*(board + x * diameter + y) = 6;
+		board[x * diameter + y] = 6;
 		break;
 	case 1:   // move up
-		if (*(board + (x - 1) * diameter + y) == 3 || *(board + (x - 1) * diameter + y) == 4 || *(board + (x - 1) * diameter + y) == -3 || *(board + (x - 1) * diameter + y) == -2 || *(board + (x - 1) * diameter + y) == 1 || *(board + (x - 1) * diameter + y) == 2) {
+		if (board[(x - 1) * diameter + y] == 3 || board[(x - 1) * diameter + y] == 4 || board[(x - 1) * diameter + y] == -3 || board[(x - 1) * diameter + y] == -2 || board[(x - 1) * diameter + y] == 1 || board[(x - 1) * diameter + y] == 2) {
 			return;
 		}
-		if (*(board + (x - 1) * diameter + y) == 5) {
+		if (board[(x - 1) * diameter + y] == 5) {
 			return;;
 		}
-		if (*(board + (x - 1) * diameter + y) == 6) {
+		if (board[(x - 1) * diameter + y] == 6) {
 			return;;
 		}
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		x -= 1;
 		c.set_x(x);
-		*(board + x * diameter + y) = 6;
+		board[x * diameter + y] = 6;
 		break;
 	case 2:  //move right
-		if (*(board + x * diameter + y + 1) == 3 || *(board + x * diameter + y + 1) == 4 || *(board + x * diameter + y + 1) == -3 || *(board + x * diameter + y + 1) == -2 || *(board + x * diameter + y + 1) == 1 || *(board + x * diameter + y + 1) == 2) {
+		if (board[x * diameter + y + 1] == 3 || board[x * diameter + y + 1] == 4 || board[x * diameter + y + 1] == -3 || board[x * diameter + y + 1] == -2 || board[x * diameter + y + 1] == 1 || board[x * diameter + y + 1] == 2) {
 			return;
 		}
-		if (*(board + x * diameter + y + 1) == 5) {
+		if (board[x * diameter + y + 1] == 5) {
 			return;
 		}
-		if (*(board + x * diameter + y + 1) == 6) {
+		if (board[x * diameter + y + 1] == 6) {
 			return;
 		}
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		y += 1;
 		c.set_y(y);
-		*(board + x * diameter + y) = 6;
+		board[x * diameter + y] = 6;
 		break;
 	case 3:  // move left
-		if (*(board + x * diameter + y - 1) == 3 || *(board + x * diameter + y - 1) == 4 || *(board + x * diameter + y - 1) == -3 || *(board + x * diameter + y - 1) == -2 || *(board + x * diameter + y - 1) == 1 || *(board + x * diameter + y - 1) == 2) {
+		if (board[x * diameter + y - 1] == 3 || board[x * diameter + y - 1] == 4 || board[x * diameter + y - 1] == -3 || board[x * diameter + y - 1] == -2 || board[x * diameter + y - 1] == 1 || board[x * diameter + y - 1] == 2) {
 			return;
 		}
-		if (*(board + x * diameter + y - 1) == 5) {
+		if (board[x * diameter + y - 1] == 5) {
 			return;
 		}
-		if (*(board + x * diameter + y - 1) == 6) {
+		if (board[x * diameter + y - 1] == 6) {
 			return;
 		}
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		y -= 1;
 		c.set_y(y);
-		*(board + x * diameter + y) = 6;
+		board[x * diameter + y] = 6;
 		break;
 	case 4: //no move
 		break;
@@ -209,145 +209,145 @@ Vampire::Vampire() {
 	Competitors::set_health_potion(rand() % 3);
 }
 
-void Vampire::move(Competitors& c, int* board, int diameter, vector<Werewolf>& w, vector<Vampire>& v) {
+void Vampire::move(Competitors& c, std::vector<int>& board, int diameter, vector<Werewolf>& w, vector<Vampire>& v) {
 	int x, y;
 	x = c.get_x();
 	y = c.get_y();
 	int rn = rand() % 9;
 
-	if (*(board + (x + 1) * diameter + y) == 6) {  //If enemy is below ...
+	if (board[(x + 1) * diameter + y] == 6) {  //If enemy is below ...
 		Competitors* tempw = locate_w(x + 1, y, w);
 		attackenemy(c, *tempw);
 	}
-	if (*(board + x * diameter + y + 1) == 6) {   //If enemy is right ...
+	if (board[x * diameter + y + 1] == 6) {   //If enemy is right ...
 		Competitors* tempw = locate_w(x, y + 1, w);
 		attackenemy(c, *tempw);
 	}
-	if (*(board + x * diameter + y - 1) == 6) {  //If enemy is left ...
+	if (board[x * diameter + y - 1] == 6) {  //If enemy is left ...
 		Competitors* tempw = locate_w(x, y - 1, w);
 		attackenemy(c, *tempw);
 	}
-	if (*(board + (x - 1) * diameter + y) == 6) {   //If enemy is above ...
+	if (board[(x - 1) * diameter + y] == 6) {   //If enemy is above ...
 		Competitors* tempw = locate_w(x - 1, y, w);
 		attackenemy(c, *tempw);
 	}
 
-	if (*(board + (x + 1) * diameter + y) == 5) {  //If friend is below ...
+	if (board[(x + 1) * diameter + y] == 5) {  //If friend is below ...
 		Competitors* tempw = locate_v(x + 1, y, v);
 		c.heal(c, *tempw);
 	}
-	if (*(board + x * diameter + y + 1) == 5) {   //If friend is right ...
+	if (board[x * diameter + y + 1] == 5) {   //If friend is right ...
 		Competitors* tempw = locate_v(x, y + 1, v);
 		c.heal(c, *tempw);
 	}
-	if (*(board + x * diameter + y - 1) == 5) {  //If friend is left ...
+	if (board[x * diameter + y - 1] == 5) {  //If friend is left ...
 		Competitors* tempw = locate_v(x, y - 1, v);
 		c.heal(c, *tempw);
 	}
-	if (*(board + (x - 1) * diameter + y) == 5) {   //If friend is above ...
+	if (board[(x - 1) * diameter + y] == 5) {   //If friend is above ...
 		Competitors* tempw = locate_v(x - 1, y, v);
 		c.heal(c, *tempw);
 	}
 	switch (rn) {
 	case 0:   //move down
-		if (*(board + (x + 1) * diameter + y) == 3 || *(board + (x + 1) * diameter + y) == 4 || *(board + (x + 1) * diameter + y) == -3 || *(board + (x + 1) * diameter + y) == -2 || *(board + (x + 1) * diameter + y) == 1 || *(board + (x + 1) * diameter + y) == 2) {
+		if (board[(x + 1) * diameter + y] == 3 || board[(x + 1) * diameter + y] == 4 || board[(x + 1) * diameter + y] == -3 || board[(x + 1) * diameter + y] == -2 || board[(x + 1) * diameter + y] == 1 || board[(x + 1) * diameter + y] == 2) {
 			return;
 		}
-		if (*(board + (x + 1) * diameter + y) == 5) {
+		if (board[(x + 1) * diameter + y] == 5) {
 			return;
 		}
-		if (*(board + (x + 1) * diameter + y) == 6) {
+		if (board[(x + 1) * diameter + y] == 6) {
 			return;
 		}
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		x += 1;
 		c.set_x(x);
-		*(board + x * diameter + y) = 5;
+		board[x * diameter + y] = 5;
 		break;
 	case 1:   // move up
-		if (*(board + (x - 1) * diameter + y) == 3 || *(board + (x - 1) * diameter + y) == 4 || *(board + (x - 1) * diameter + y) == -3 || *(board + (x - 1) * diameter + y) == -2 || *(board + (x - 1) * diameter + y) == 1 || *(board + (x - 1) * diameter + y) == 2) {
+		if (board[(x - 1) * diameter + y] == 3 || board[(x - 1) * diameter + y] == 4 || board[(x - 1) * diameter + y] == -3 || board[(x - 1) * diameter + y] == -2 || board[(x - 1) * diameter + y] == 1 || board[(x - 1) * diameter + y] == 2) {
 			return;
 		}
-		if (*(board + (x - 1) * diameter + y) == 5) {
+		if (board[(x - 1) * diameter + y] == 5) {
 			return;;
 		}
-		if (*(board + (x - 1) * diameter + y) == 6) {
+		if (board[(x - 1) * diameter + y] == 6) {
 			return;;
 		}
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		x -= 1;
 		c.set_x(x);
-		*(board + x * diameter + y) = 5;
+		board[x * diameter + y] = 5;
 		break;
 	case 2:  //move right
-		if (*(board + x * diameter + y + 1) == 3 || *(board + x * diameter + y + 1) == 4 || *(board + x * diameter + y + 1) == -3 || *(board + x * diameter + y + 1) == -2 || *(board + x * diameter + y + 1) == 1 || *(board + x * diameter + y + 1) == 2) {
+		if (board[x * diameter + y + 1] == 3 || board[x * diameter + y + 1] == 4 || board[x * diameter + y + 1] == -3 || board[x * diameter + y + 1] == -2 || board[x * diameter + y + 1] == 1 || board[x * diameter + y + 1] == 2) {
 			return;
 		}
-		if (*(board + x * diameter + y + 1) == 5) {
+		if (board[x * diameter + y + 1] == 5) {
 			return;
 		}
-		if (*(board + x * diameter + y + 1) == 6) {
+		if (board[x * diameter + y + 1] == 6) {
 			return;
 		}
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		y += 1;
 		c.set_y(y);
-		*(board + x * diameter + y) = 5;
+		board[x * diameter + y] = 5;
 		break;
 	case 3:  // move left
-		if (*(board + x * diameter + y - 1) == 3 || *(board + x * diameter + y - 1) == 4 || *(board + x * diameter + y - 1) == -3 || *(board + x * diameter + y - 1) == -2 || *(board + x * diameter + y - 1) == 1 || *(board + x * diameter + y - 1) == 2) {
+		if (board[x * diameter + y - 1] == 3 || board[x * diameter + y - 1] == 4 || board[x * diameter + y - 1] == -3 || board[x * diameter + y - 1] == -2 || board[x * diameter + y - 1] == 1 || board[x * diameter + y - 1] == 2) {
 			return;
 		}
-		if (*(board + x * diameter + y - 1) == 5) {
+		if (board[x * diameter + y - 1] == 5) {
 			return;
 		}
-		if (*(board + x * diameter + y - 1) == 6) {
+		if (board[x * diameter + y - 1] == 6) {
 			return;
 		}
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		y -= 1;
 		c.set_y(y);
-		*(board + x * diameter + y) = 5;
+		board[x * diameter + y] = 5;
 		break;
 	case 4: //move diagonally up-left
-		if (*(board + (x - 1) * diameter + y - 1) == 3 || *(board + (x - 1) * diameter + y - 1) == 4 || *(board + (x - 1) * diameter + y - 1) == -3 || *(board + (x - 1) * diameter + y - 1) == -2 || *(board + (x - 1) * diameter + y - 1) == 1 || *(board + (x - 1) * diameter + y - 1) == 2 || *(board + (x - 1) * diameter + y - 1) == -1 || *(board + (x - 1) * diameter + y - 1) == 5 || *(board + (x - 1) * diameter + y - 1) == 6)
+		if (board[(x - 1) * diameter + y - 1] == 3 || board[(x - 1) * diameter + y - 1] == 4 || board[(x - 1) * diameter + y - 1] == -3 || board[(x - 1) * diameter + y - 1] == -2 || board[(x - 1) * diameter + y - 1] == 1 || board[(x - 1) * diameter + y - 1] == 2 || board[(x - 1) * diameter + y - 1] == -1 || board[(x - 1) * diameter + y - 1] == 5 || board[(x - 1) * diameter + y - 1] == 6)
 			return;
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		x -= 1;
 		y -= 1;
 		c.set_x(x);
 		c.set_y(y);
-		*(board + x * diameter + y) = 5;
+		board[x * diameter + y] = 5;
 		break;
 	case 5: //move diagonally down-left
-		if (*(board + (x + 1) * diameter + y - 1) == 3 || *(board + (x + 1) * diameter + y - 1) == 4 || *(board + (x + 1) * diameter + y - 1) == -3 || *(board + (x + 1) * diameter + y - 1) == -2 || *(board + (x + 1) * diameter + y - 1) == 1 || *(board + (x + 1) * diameter + y - 1) == 2 || *(board + (x + 1) * diameter + y - 1) == -1 || *(board + (x + 1) * diameter + y - 1) == 5 || *(board + (x + 1) * diameter + y - 1) == 6)
+		if (board[(x + 1) * diameter + y - 1] == 3 || board[(x + 1) * diameter + y - 1] == 4 || board[(x + 1) * diameter + y - 1] == -3 || board[(x + 1) * diameter + y - 1] == -2 || board[(x + 1) * diameter + y - 1] == 1 || board[(x + 1) * diameter + y - 1] == 2 || board[(x + 1) * diameter + y - 1] == -1 || board[(x + 1) * diameter + y - 1] == 5 || board[(x + 1) * diameter + y - 1] == 6)
 			return;
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		x += 1;
 		y -= 1;
 		c.set_x(x);
 		c.set_y(y);
-		*(board + x * diameter + y) = 5;
+		board[x * diameter + y] = 5;
 		break;
 	case 6: //move diagonally up-right
-		if (*(board + (x - 1) * diameter + y + 1) == 3 || *(board + (x - 1) * diameter + y + 1) == 4 || *(board + (x - 1) * diameter + y + 1) == -3 || *(board + (x - 1) * diameter + y + 1) == -2 || *(board + (x - 1) * diameter + y + 1) == 1 || *(board + (x - 1) * diameter + y + 1) == 2 || *(board + (x - 1) * diameter + y + 1) == -1 || *(board + (x - 1) * diameter + y + 1) == 5 || *(board + (x - 1) * diameter + y + 1) == 6)
+		if (board[(x - 1) * diameter + y + 1] == 3 || board[(x - 1) * diameter + y + 1] == 4 || board[(x - 1) * diameter + y + 1] == -3 || board[(x - 1) * diameter + y + 1] == -2 || board[(x - 1) * diameter + y + 1] == 1 || board[(x - 1) * diameter + y + 1] == 2 || board[(x - 1) * diameter + y + 1] == -1 || board[(x - 1) * diameter + y + 1] == 5 || board[(x - 1) * diameter + y + 1] == 6)
 			return;
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		x -= 1;
 		y += 1;
 		c.set_x(x);
 		c.set_y(y);
-		*(board + x * diameter + y) = 5;
+		board[x * diameter + y] = 5;
 		break;
 	case 7: //move diagonally down-right
-		if (*(board + (x + 1) * diameter + y + 1) == 3 || *(board + (x + 1) * diameter + y + 1) == 4 || *(board + (x + 1) * diameter + y + 1) == -3 || *(board + (x + 1) * diameter + y + 1) == -2 || *(board + (x + 1) * diameter + y + 1) == 1 || *(board + (x + 1) * diameter + y + 1) == 2 || *(board + (x + 1) * diameter + y + 1) == -1 || *(board + (x + 1) * diameter + y + 1) == 5 || *(board + (x + 1) * diameter + y + 1) == 6)
+		if (board[(x + 1) * diameter + y + 1] == 3 || board[(x + 1) * diameter + y + 1] == 4 || board[(x + 1) * diameter + y + 1] == -3 || board[(x + 1) * diameter + y + 1] == -2 || board[(x + 1) * diameter + y + 1] == 1 || board[(x + 1) * diameter + y + 1] == 2 || board[(x + 1) * diameter + y + 1] == -1 || board[(x + 1) * diameter + y + 1] == 5 || board[(x + 1) * diameter + y + 1] == 6)
 			return;
-		*(board + x * diameter + y) = 0;
+		board[x * diameter + y] = 0;
 		x += 1;
 		y += 1;
 		c.set_x(x);
 		c.set_y(y);
-		*(board + x * diameter + y) = 5;
+		board[x * diameter + y] = 5;
 		break;
 	case 8: //no move
 		break;

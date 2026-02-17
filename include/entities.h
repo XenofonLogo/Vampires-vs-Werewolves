@@ -30,7 +30,7 @@ public:
 	void set_defense(int n);
 	void set_health_potion(int n);
 
-	virtual void move(Competitors& c, int* board, int diameter, vector<Werewolf>& w, vector<Vampire>& v);
+	virtual void move(Competitors& c, std::vector<int>& board, int diameter, vector<Werewolf>& w, vector<Vampire>& v);
 	void heal(Competitors& c1, Competitors& c2);
 };
 
@@ -62,11 +62,11 @@ void attackenemy(Competitors&, Competitors&);
 class Werewolf : public Competitors {
 public:
 	Werewolf();
-	void move(Competitors& c, int* board, int diameter, vector<Werewolf>& w, vector<Vampire>& v) override;
+	void move(Competitors& c, std::vector<int>& board, int diameter, vector<Werewolf>& w, vector<Vampire>& v) override;
 };
 
 class Vampire : public Competitors {
 public:
 	Vampire();
-	void move(Competitors& c, int* board, int diameter, vector<Werewolf>& w, vector<Vampire>& v) override;
+	void move(Competitors& c, std::vector<int>& board, int diameter, vector<Werewolf>& w, vector<Vampire>& v) override;
 };
